@@ -1,227 +1,44 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html>
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7-Secret Gear Ultimate Portal V129</title>
+    <title>AZ 145 - MASTER REGISTRATION</title>
     <style>
-        :root { --primary: #2ecc71; --dark: #121212; --card: #1e1e1e; --text: #e0e0e0; }
-        body { background-color: var(--dark); color: var(--text); font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
-        .hidden { display: none !important; }
-        
-        /* Login Page */
-        #loginPage { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: black; }
-        .login-box { background: #222; padding: 30px; border-radius: 15px; border: 2px solid var(--primary); text-align: center; width: 320px; box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); }
-        input[type="password"], input[type="text"] { width: 90%; padding: 12px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #000; color: white; }
-        .btn { width: 100%; padding: 12px; background: var(--primary); color: black; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; }
-
-        /* Main App */
-        .container { max-width: 900px; margin: auto; padding: 20px; }
-        .header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; }
-        .admin-area { background: #2c3e50; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid yellow; }
-        
-        /* Post Styling */
-        .post { background: var(--card); padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid var(--primary); position: relative; }
-        .post h4 { margin: 0; color: var(--primary); font-size: 13px; }
-        .post p { font-size: 18px; color: white; white-space: pre-wrap; }
-        .post img { max-width: 100%; border-radius: 8px; margin-top: 15px; border: 1px solid #444; }
-        .btn-delete { position: absolute; top: 10px; right: 10px; background: #e74c3c; color: white; border: none; border-radius: 3px; cursor: pointer; padding: 5px 10px; font-weight: bold; }
-        
-        /* User Table */
-        .user-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
-        .user-table th, .user-table td { border: 1px solid #555; padding: 8px; text-align: left; }
-        .status-active { color: #2ecc71; font-weight: bold; }
-        .status-inactive { color: #e74c3c; font-weight: bold; }
-        
-        .logout-btn { float: right; background: #e74c3c; color: white; padding: 8px 15px; border-radius: 5px; border: none; cursor: pointer; }
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
+        .box { border: 2px solid gold; padding: 20px; border-radius: 15px; background: #111; max-width: 400px; margin: auto; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; }
+        button { width: 95%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
-
-    <!-- 1. ?????? ?????? -->
-    <div id="loginPage">
-        <div class="login-box">
-            <h2 style="color: var(--primary);">7-GEAR PRO ACCESS</h2>
-            <input type="password" id="accessKey" placeholder="ENTER SECRET KEY">
-            <button class="btn" onclick="checkAccess()">LOG IN</button>
-            <p id="errorMsg" style="color: red; font-size: 12px;"></p>
-        </div>
+    <div class="box">
+        <h1 style="color:gold;">AZ 145 MATRIX</h1>
+        <p style="color:#00ffcc;">REGISTER TO GET YOUR ACCESS KEY</p>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="tel" id="mobile" placeholder="WhatsApp Number">
+        <input type="text" id="symbols" placeholder="Example: GOLD, BTC, OIL">
+        <button onclick="saveToMaster()">REGISTER NOW</button>
+        <p id="msg"></p>
     </div>
 
-    <!-- 2. ?????? ??????? -->
-    <div id="mainPortal" class="hidden">
-        <div class="container">
-            <button class="logout-btn" onclick="location.reload()">LOGOUT</button>
-            <div class="header">
-                <h1>Live Forex Audit Portal</h1>
-                <p style="color: #54a0ff; font-weight: bold;">Admin: vvvictoryvishnu@gmail.com</p>
-            </div>
-
-            <!-- ??????? ????? -->
-            <div id="adminPanel" class="admin-area hidden">
-                <h3 style="color: yellow; margin-top: 0;">ADMIN DASHBOARD</h3>
-                
-                <!-- ?????? ?????? ????? -->
-                <div style="background: #1a1a1a; padding: 15px; border-radius: 8px;">
-                    <textarea id="postContent" style="width:96%; height:80px; padding:10px;" placeholder="????????? ????? ???? ???? ?????..."></textarea>
-                    <p style="font-size: 12px; margin: 5px 0;">Upload Photo:</p>
-                    <input type="file" id="imageFile" accept="image/*">
-                    <button class="btn" style="margin-top:15px;" onclick="addPost()">POST 1HR RESULT</button>
-                </div>
-
-                <hr style="margin: 20px 0; opacity: 0.2;">
-
-                <!-- ????? ???????????? ????? -->
-                <h3 style="color: #54a0ff;">MANAGE USER KEYS</h3>
-                <div style="display: flex; gap: 10px;">
-                    <input type="text" id="newKey" style="width: 60%;" placeholder="New Secret Key">
-                    <button class="btn" style="width: 30%; background: #3498db;" onclick="addNewKey()">+ ADD KEY</button>
-                </div>
-                <table class="user-table">
-                    <thead><tr><th>User Key</th><th>Status</th><th>Action</th></tr></thead>
-                    <tbody id="userTableBody"></tbody>
-                </table>
-            </div>
-
-            <!-- ??????? ????? -->
-            <div id="feedArea"></div>
-        </div>
-    </div>
-
-<script>
-    // --- ????? ??????? ?? ---
-    const MASTER_ADMIN_KEY = "masteradmin777"; 
-
-    // ?????? ??????
-    let posts = JSON.parse(localStorage.getItem('v129_posts')) || [];
-    let userKeys = JSON.parse(localStorage.getItem('v129_keys')) || [
-        {key: "user777", status: "active"},
-        {key: "vip999", status: "active"}
-    ];
-
-    function checkAccess() {
-        let inputKey = document.getElementById('accessKey').value;
-        let foundUser = userKeys.find(u => u.key === inputKey);
-
-        if(inputKey === MASTER_ADMIN_KEY) {
-            showPortal(true);
-        } else if(foundUser) {
-            if(foundUser.status === "active") {
-                showPortal(false);
-            } else {
-                document.getElementById('errorMsg').innerText = "YOUR ACCESS KEY IS DEACTIVATED!";
-            }
-        } else {
-            document.getElementById('errorMsg').innerText = "INVALID KEY! ACCESS DENIED.";
-        }
-    }
-
-    function showPortal(isAdmin) {
-        document.getElementById('loginPage').classList.add('hidden');
-        document.getElementById('mainPortal').classList.remove('hidden');
-        if(isAdmin) {
-            document.getElementById('adminPanel').classList.remove('hidden');
-            renderUserTable();
-        }
-        displayPosts(isAdmin);
-    }
-
-    // ????? ?????????? ?????? ???????
-    function addPost() {
-        let content = document.getElementById('postContent').value;
-        let fileInput = document.getElementById('imageFile');
-        let file = fileInput.files[0];
-
-        if(!content && !file) return;
-
-        if(file) {
-            let reader = new FileReader();
-            reader.onload = function(e) {
-                savePost(content, e.target.result);
+    <script>
+        function saveToMaster() {
+            const email = document.getElementById('email').value;
+            const data = {
+                name: document.getElementById('name').value,
+                mobile: document.getElementById('mobile').value,
+                symbols: document.getElementById('symbols').value,
+                time: new Date().toLocaleString()
             };
-            reader.readAsDataURL(file);
-        } else {
-            savePost(content, null);
+            const safe_mail = email.replace(/\./g, '_');
+            fetch(`https://az145-maste-default-rtdb.asia-southeast1.firebasedatabase.app/leads/${safe_mail}.json`, {
+                method: 'PUT', body: JSON.stringify(data)
+            }).then(() => {
+                document.getElementById('msg').innerHTML = "Success! Master will contact you.";
+                document.getElementById('msg').style.color = "lime";
+            });
         }
-    }
-
-    function savePost(text, imageData) {
-        let newPost = {
-            id: Date.now(),
-            text: text,
-            image: imageData,
-            time: new Date().toLocaleString()
-        };
-        posts.unshift(newPost);
-        localStorage.setItem('v129_posts', JSON.stringify(posts));
-        
-        document.getElementById('postContent').value = "";
-        document.getElementById('imageFile').value = "";
-        displayPosts(true);
-        alert("Post Shared Successfully!");
-    }
-
-    function displayPosts(isAdmin) {
-        let feed = document.getElementById('feedArea');
-        feed.innerHTML = "";
-        
-        if(posts.length === 0) {
-            feed.innerHTML = "<p style='text-align:center; color:#666;'>Waiting for Admin to post results...</p>";
-            return;
-        }
-
-        posts.forEach((post, index) => {
-            let html = `
-                <div class="post">
-                    ${isAdmin ? `<button class="btn-delete" onclick="deletePost(${index})">X</button>` : ""}
-                    <div style="font-size:11px; color:#888;">${post.time}</div>
-                    <h4>7-GEAR MASTER ANALYSIS</h4>
-                    <p>${post.text}</p>
-                    ${post.image ? `<img src="${post.image}">` : ""}
-                </div>
-            `;
-            feed.innerHTML += html;
-        });
-    }
-
-    function deletePost(index) {
-        if(confirm("????????? ??? ????? ?????????")) {
-            posts.splice(index, 1);
-            localStorage.setItem('v129_posts', JSON.stringify(posts));
-            displayPosts(true);
-        }
-    }
-
-    // ????? ????????????
-    function addNewKey() {
-        let k = document.getElementById('newKey').value;
-        if(k) {
-            userKeys.push({key: k, status: "active"});
-            localStorage.setItem('v129_keys', JSON.stringify(userKeys));
-            document.getElementById('newKey').value = "";
-            renderUserTable();
-        }
-    }
-
-    function toggleUserStatus(index) {
-        userKeys[index].status = (userKeys[index].status === "active") ? "inactive" : "active";
-        localStorage.setItem('v129_keys', JSON.stringify(userKeys));
-        renderUserTable();
-    }
-
-    function renderUserTable() {
-        let tbody = document.getElementById('userTableBody');
-        tbody.innerHTML = "";
-        userKeys.forEach((u, i) => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${u.key}</td>
-                    <td class="status-${u.status}">${u.status.toUpperCase()}</td>
-                    <td><button onclick="toggleUserStatus(${i})">Change Status</button></td>
-                </tr>
-            `;
-        });
-    }
-</script>
+    </script>
 </body>
 </html>
